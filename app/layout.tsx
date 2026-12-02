@@ -9,12 +9,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} | ${site.fullName}`, template: `%s | ${site.name}` },
   description: site.description,
+  twitter: { card: "summary_large_image" },
   openGraph: {
     title: `${site.name} | ${site.fullName}`,
     description: site.description,
     siteName: site.name,
     type: "website",
-    images: ["/assets/home-banner.jpg"],
+    images: [{ url: "/assets/og.jpg", width: 1200, height: 630, alt: `${site.fullName}` }],
   },
 };
 
