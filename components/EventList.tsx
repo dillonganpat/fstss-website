@@ -35,7 +35,7 @@ export default function EventList({ limit, showPast = false }: { limit?: number;
           >
             All
           </button>
-          {categories.map((c) => (
+          {categories.filter((c) => events.some((e) => e.category === c)).map((c) => (
             <button
               key={c}
               type="button"
