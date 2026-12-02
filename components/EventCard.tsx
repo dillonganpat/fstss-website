@@ -17,8 +17,8 @@ export default function EventCard({ event, past = false }: { event: FstEvent; pa
   }
 
   return (
-    <li className={`flex gap-5 rounded-2xl border border-line bg-surface p-5 ${past ? "opacity-70" : ""}`}>
-      <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl bg-brand/15 text-brand">
+    <li className={`flex gap-5 rounded-2xl border border-line bg-surface p-5`}>
+      <div className={`flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-xl ${past ? "bg-surface-2 text-dim" : "bg-brand/15 text-brand"}`}>
         <span className="font-display text-2xl font-extrabold leading-none">{start.day}</span>
         <span className="mt-1 text-xs font-semibold tracking-widest">{start.month}</span>
       </div>

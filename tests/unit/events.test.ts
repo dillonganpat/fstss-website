@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { FstEvent } from "@/content/events";
 import { events } from "@/content/events";
-import { dateParts, isValidDate, pastEvents, sortByDate, toIcs, todayISO, upcomingEvents } from "@/lib/events";
+import { dateParts, isValidDate, pastEvents, sortByDate, toIcs, toJsonLd, todayISO, upcomingEvents } from "@/lib/events";
 
 const make = (title: string, date: string, endDate?: string): FstEvent => ({
   title,
@@ -77,7 +77,7 @@ describe("toIcs", () => {
     expect(ics).toContain("\r\n");
   });
   it("escapes commas and semicolons in text", () => {
-    expect(ics).toContain("SUMMARY:Lime\\, Games\; Fun");
+    expect(ics).toContain("SUMMARY:Lime\\, Games\\; Fun");
   });
   it("end date is exclusive (day after the last day)", () => {
     expect(ics).toContain("DTSTART;VALUE=DATE:20260903");
@@ -97,5 +97,21 @@ describe("content/events.ts", () => {
         expect(e[f].trim().length, `${e.title} ${f}`).toBeGreaterThan(0);
       }
     }
+  });
+});
+
+describe("calendar and structured data", () => {
+  it("escapes semicolons and commas in calendar text", () => {
+    const ics = toIcs({ ...make("Games; Food, Music", "2026-09-03"), location: "Hall; Room 2" });
+    expect(ics).toContain("SUMMARY:Games\\; Food\\, Music");
+    expect(ics).toContain("LOCATION:Hall\\; Room 2");
+  });
+
+  it("builds schema.org Event data from an event", () => {
+    const [ld] = toJsonLd([make("Lime", "2026-09-03", "2026-09-04")], "https://example.com");
+    expect(ld["@type"]).toBe("Event");
+    expect(ld.startDate).toBe("2026-09-03");
+    expect(ld.endDate).toBe("2026-09-04");
+    expect(ld.name).toBe("Lime");
   });
 });

@@ -43,7 +43,7 @@ export function dateParts(date: string): { day: string; month: string; year: str
 }
 
 function icsEscape(text: string): string {
-  return text.replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  return text.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
 }
 
 function icsDate(date: string): string {
@@ -73,4 +73,19 @@ export function toIcs(e: FstEvent): string {
     "END:VEVENT",
     "END:VCALENDAR",
   ].join("\r\n");
+}
+
+/** schema.org Event data so search engines can show the events directly. */
+export function toJsonLd(list: FstEvent[], siteUrl: string) {
+  return list.map((e) => ({
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: e.title,
+    startDate: e.date,
+    endDate: lastDay(e),
+    description: e.description,
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: { "@type": "Place", name: e.location },
+    organizer: { "@type": "Organization", name: "FSTSS", url: siteUrl },
+  }));
 }
