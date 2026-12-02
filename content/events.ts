@@ -13,8 +13,12 @@
  *     time: "5:00 PM",
  *     location: "FST Grounds",
  *     description: "One or two sentences about the event.",
+ *     category: "Social", // Social, Sports, Community or Trip
+ *     poster: "/assets/posters/welcome-back-lime.jpg", // optional
  *   },
  */
+import type { EventCategory } from "@/lib/categories";
+
 export type FstEvent = {
   title: string;
   date: string;
@@ -22,6 +26,9 @@ export type FstEvent = {
   time: string;
   location: string;
   description: string;
+  category: EventCategory;
+  /** Optional poster image, e.g. "/assets/posters/cafenation-games-night.jpg". */
+  poster?: string;
 };
 
 export const events: FstEvent[] = [
@@ -31,6 +38,7 @@ export const events: FstEvent[] = [
     time: "10:00 AM - 5:00 PM",
     location: "JFK Quadrangle",
     description: "Student vendors exhibited, promoted and sold their businesses.",
+    category: "Community",
   },
   {
     title: "Valentine's Sip & Paint",
@@ -38,6 +46,7 @@ export const events: FstEvent[] = [
     time: "1:00 PM - 3:00 PM",
     location: "FST Undercroft",
     description: "A guided painting session with food and drinks. $80 per person or $150 per couple.",
+    category: "Social",
   },
   {
     title: "Pawsitive Vibes",
@@ -45,6 +54,7 @@ export const events: FstEvent[] = [
     time: "See Instagram @fstssuwi",
     location: "LRC Greens",
     description: "A pet-friendly event with ESS, TTSCPA and the Pug Association.",
+    category: "Social",
   },
   {
     title: "FST x FMS Sports Day",
@@ -52,6 +62,7 @@ export const events: FstEvent[] = [
     time: "12:00 PM - 5:00 PM",
     location: "UWI St. Augustine",
     description: "Track and relays, tug of war, obstacle races, chant off and water balloon toss.",
+    category: "Sports",
   },
   {
     title: "Open Mic Poetry Night",
@@ -59,6 +70,7 @@ export const events: FstEvent[] = [
     time: "6:00 PM - 9:00 PM",
     location: "LRC Greens",
     description: "An evening of poetry and open mic. Bring your blankets.",
+    category: "Social",
   },
   {
     title: "FSTSS Cafenation",
@@ -66,6 +78,7 @@ export const events: FstEvent[] = [
     time: "8:00 PM - 9:00 PM",
     location: "Student Activity Center",
     description: "Free coffee. Bring your own mug, tell a friend and come sip and study.",
+    category: "Social",
   },
   {
     title: "Turtle Watching at Grande Riviere",
@@ -73,6 +86,7 @@ export const events: FstEvent[] = [
     time: "3:00 PM - 11:30 PM",
     location: "Grande Riviere (meet at JFK, 2:50 PM)",
     description: "A trip with the UWI Biological Society. Cost $100. Bring your own snacks.",
+    category: "Trip",
   },
   {
     title: "Open Donation Drive",
@@ -81,6 +95,7 @@ export const events: FstEvent[] = [
     time: "Ongoing",
     location: "Guild Offices, ground floor, SAC",
     description: "Collection of clothing, baby products, canned foods and hygiene items for families affected by the Venezuela earthquake.",
+    category: "Community",
   },
   {
     title: "G.U.A.D.I.Y. Football League Tryouts",
@@ -88,6 +103,7 @@ export const events: FstEvent[] = [
     time: "8:00 AM",
     location: "Spec Field (venue to be confirmed)",
     description: "Tryouts for the faculty football league.",
+    category: "Sports",
   },
   {
     title: "Think Pink: Breast Cancer Awareness",
@@ -95,12 +111,14 @@ export const events: FstEvent[] = [
     time: "1:00 PM - 2:30 PM",
     location: "The Atrium, FST",
     description: "Stop by, leave your mark and stand in support of breast cancer awareness.",
+    category: "Community",
   },
   {
     title: "Cafenation & Games Night",
     date: "2026-11-18",
-    time: "5:30 PM",
-    location: "Student Activity Center",
-    description: "FST and FASS present an evening of coffee, games and good company.",
+    time: "5:00 PM - 9:00 PM",
+    location: "Student Activity Center (SAC)",
+    description: "FST and FASS present a brain cooler for the end of semester: coffee, hot cocoa and games.",
+    category: "Social",
   },
 ];

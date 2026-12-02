@@ -14,19 +14,19 @@ export default function Header() {
     href === "/" ? pathname === "/" : pathname.startsWith(href.replace(/\/$/, ""));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/85 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
         <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <Image src="/assets/logo-small.png" alt="" width={40} height={40} className="h-10 w-10 rounded-lg" />
+          <Image src="/assets/logo-small.png" alt="" width={44} height={44} className="h-11 w-11 rounded-full" />
           <span className="leading-tight">
-            <strong className="block font-display text-[17px] font-bold">{site.name}</strong>
-            <span className="block text-[11px] tracking-[0.08em] text-brand">UWI ST. AUGUSTINE</span>
+            <strong className="block font-display text-lg font-extrabold tracking-tight">{site.name}</strong>
+            <span className="block text-xs text-dim">Faculty of Science and Technology</span>
           </span>
         </Link>
 
         <button
           type="button"
-          className="rounded-lg border border-line p-2 md:hidden"
+          className="rounded-lg border border-line-strong p-2 md:hidden"
           aria-label="Toggle navigation"
           aria-expanded={open}
           aria-controls="primary-nav"
@@ -40,7 +40,7 @@ export default function Header() {
         <nav
           id="primary-nav"
           aria-label="Primary"
-          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col gap-1 border-b border-line bg-bg p-4 md:static md:flex md:flex-row md:border-0 md:bg-transparent md:p-0`}
+          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col gap-1 border-b border-line bg-paper p-4 md:static md:flex md:flex-row md:gap-1 md:border-0 md:bg-transparent md:p-0`}
         >
           {nav.map((item) => (
             <Link
@@ -48,10 +48,8 @@ export default function Header() {
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
               onClick={() => setOpen(false)}
-              className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
-                isActive(item.href)
-                  ? "bg-brand-dark text-white"
-                  : "text-dim hover:bg-surface-2 hover:text-text"
+              className={`rounded-lg px-3.5 py-2 text-[0.95rem] font-semibold decoration-gold decoration-[3px] underline-offset-[10px] hover:bg-line/60 ${
+                isActive(item.href) ? "underline" : "text-dim"
               }`}
             >
               {item.label}

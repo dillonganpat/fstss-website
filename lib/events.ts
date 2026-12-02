@@ -89,3 +89,21 @@ export function toJsonLd(list: FstEvent[], siteUrl: string) {
     organizer: { "@type": "Organization", name: "FSTSS", url: siteUrl },
   }));
 }
+
+const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "Wed 18 Nov 2026" */
+export function formatDate(date: string): string {
+  const d = new Date(`${date}T00:00:00Z`);
+  const [y, m, day] = date.split("-");
+  return `${WEEKDAYS[d.getUTCDay()]} ${Number(day)} ${MONTHS_SHORT[Number(m) - 1]} ${y}`;
+}
+
+/** One line for the card: a single date, or "7 Jul 2026 to 7 Aug 2026" for multi-day events. */
+export function dateLabel(e: FstEvent): string {
+  if (!e.endDate || e.endDate === e.date) return formatDate(e.date);
+  const [, m1, d1] = e.date.split("-");
+  const [y2, m2, d2] = e.endDate.split("-");
+  return `${Number(d1)} ${MONTHS_SHORT[Number(m1) - 1]} to ${Number(d2)} ${MONTHS_SHORT[Number(m2) - 1]} ${y2}`;
+}

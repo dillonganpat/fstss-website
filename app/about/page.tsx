@@ -12,7 +12,7 @@ export default function About() {
   return (
     <>
       <PageHeading title="Who we are" />
-      <div className="max-w-3xl space-y-4 text-lg text-dim">
+      <div className="max-w-2xl space-y-5 text-xl text-dim">
         <p>
           The Faculty of Science and Technology Student Society (FSTSS) is the official student society representing
           students within the Faculty of Science and Technology at The University of the West Indies, St. Augustine
@@ -36,16 +36,16 @@ export default function About() {
       </div>
 
       <section className="mt-16" aria-labelledby="council-heading">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">Council 2026-2027</p>
-        <h2 id="council-heading" className="mt-2 font-display text-3xl font-extrabold">
+        <h2 id="council-heading" className="text-4xl font-extrabold">
           Meet the council
         </h2>
+        <p className="mt-2 text-dim">The 2026-2027 council, grouped by role.</p>
         <nav aria-label="Council groups" className="mt-4 flex flex-wrap gap-2">
           {council.map((g) => (
             <a
               key={g.group}
               href={`#${g.group.toLowerCase().replace(/\s+/g, "-")}`}
-              className="rounded-full border border-line px-4 py-1.5 text-sm text-dim hover:border-brand hover:text-text"
+              className="rounded-full border border-line-strong px-4 py-1.5 text-sm font-semibold hover:bg-ink hover:text-white"
             >
               {g.group}
             </a>
@@ -53,7 +53,7 @@ export default function About() {
         </nav>
         {council.map((g) => (
           <div key={g.group} className="mt-12">
-            <h3 id={g.group.toLowerCase().replace(/\s+/g, "-")} className="mb-5 scroll-mt-24 font-display text-xl font-bold">
+            <h3 id={g.group.toLowerCase().replace(/\s+/g, "-")} className="mb-5 scroll-mt-24 text-2xl font-bold">
               {g.group}
             </h3>
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
