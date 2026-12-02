@@ -1,69 +1,97 @@
+import Image from "next/image";
 import Link from "next/link";
 import EventList from "@/components/EventList";
+import HeroPosters from "@/components/HeroPosters";
 import { resources } from "@/content/links";
-import { site } from "@/content/site";
 import { council, memberCount } from "@/lib/council";
 
+const buttonPrimary = "rounded-lg bg-ink px-6 py-3 font-semibold text-white hover:bg-ink/85";
+const buttonSecondary = "rounded-lg border border-ink px-6 py-3 font-semibold hover:bg-ink hover:text-white";
+
 export default function Home() {
+  const faces = council.flatMap((g) => g.members).slice(0, 9);
   return (
     <>
-      <section className="relative mt-8 overflow-hidden rounded-3xl border border-line">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(37,99,235,0.35),transparent_60%)]" aria-hidden="true" />
-        <div className="relative px-6 pb-12 pt-20 sm:px-12 sm:pt-28">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">{site.campus}</p>
-          <h1 className="mt-3 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
-            Faculty of Science and Technology <span className="text-brand">Student Society</span>
+      <section className="mt-12 grid items-center gap-12 md:grid-cols-[1.05fr_1fr]">
+        <div>
+          <h1 className="text-5xl font-extrabold sm:text-6xl lg:text-7xl">
+            Faculty of Science and Technology Student Society
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-dim">
-            Your student voice in the faculty: events, resources and a council of {memberCount(council)} students working for you.
+          <span aria-hidden="true" className="mt-6 block h-1.5 w-24 rounded-full bg-gold" />
+          <p className="mt-6 max-w-lg text-xl text-dim">
+            Events, resources and {memberCount(council)} council members working for every student in the faculty.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/events/"
-              className="rounded-xl bg-brand-dark px-5 py-3 text-sm font-semibold text-white hover:bg-brand"
-            >
-              See upcoming events
+            <Link href="/events/" className={buttonPrimary}>
+              See events
             </Link>
-            <Link
-              href="/about/"
-              className="rounded-xl border border-line-strong px-5 py-3 text-sm font-semibold hover:bg-surface-2"
-            >
+            <Link href="/about/" className={buttonSecondary}>
               Meet the council
             </Link>
           </div>
         </div>
+        <HeroPosters />
       </section>
 
-      <section className="mt-16" aria-labelledby="events-heading">
-        <div className="mb-6 flex items-end justify-between">
-          <h2 id="events-heading" className="font-display text-2xl font-bold">
-            Upcoming events
+      <section className="mt-24" aria-labelledby="events-heading">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+          <h2 id="events-heading" className="text-4xl font-extrabold">
+            What&apos;s on
           </h2>
-          <Link href="/events/" className="text-sm font-medium text-brand underline-offset-4 hover:underline">
-            All events
+          <Link href="/events/" className="font-semibold underline decoration-gold decoration-[3px] underline-offset-8">
+            All events and past posters
           </Link>
         </div>
         <EventList limit={3} />
       </section>
 
-      <section className="mt-16" aria-labelledby="links-heading">
-        <h2 id="links-heading" className="mb-6 font-display text-2xl font-bold">
+      <section className="mt-24 rounded-2xl bg-card p-8 sm:p-12" aria-labelledby="council-heading">
+        <div className="grid items-center gap-10 md:grid-cols-[1fr_1.1fr]">
+          <div>
+            <h2 id="council-heading" className="text-4xl font-extrabold">
+              Your council for 2026-2027
+            </h2>
+            <p className="mt-4 max-w-md text-dim">
+              Students from every department, from Computer Science to Biochemistry. Find your representative and say hello.
+            </p>
+            <Link href="/about/" className={`${buttonSecondary} mt-6 inline-block`}>
+              Meet everyone
+            </Link>
+          </div>
+          <ul className="grid grid-cols-3 gap-3" aria-label="Some council members">
+            {faces.map((m) => (
+              <li key={m.name}>
+                <Image
+                  src={`/assets/team/${m.photo}`}
+                  alt={`${m.name}, ${m.role}`}
+                  width={200}
+                  height={200}
+                  className="aspect-square w-full rounded-xl object-cover"
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="mt-24" aria-labelledby="links-heading">
+        <h2 id="links-heading" className="mb-8 text-4xl font-extrabold">
           Quick links
         </h2>
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className="divide-y divide-line border-y border-line">
           {resources.map((r) => (
             <li key={r.href}>
               <a
                 href={r.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block h-full rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-brand"
+                className="flex flex-wrap items-baseline justify-between gap-x-6 py-5 hover:bg-card"
               >
-                <h3 className="font-display font-bold">
+                <span className="font-display text-2xl font-bold">
                   {r.title}
                   <span className="sr-only"> (opens in a new tab)</span>
-                </h3>
-                <p className="mt-1 text-sm text-dim">{r.description}</p>
+                </span>
+                <span className="text-dim">{r.description}</span>
               </a>
             </li>
           ))}

@@ -57,3 +57,17 @@ test("unknown URL shows the 404 page", async ({ page }) => {
   expect(res?.status()).toBe(404);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Page not found");
 });
+
+test("events can be filtered by type", async ({ page }) => {
+  await page.goto("/events/");
+  const cards = page.locator("main ul li h3");
+  await expect(cards.first()).toBeVisible();
+  const all = await cards.count();
+  expect(all).toBeGreaterThan(3);
+  await page.getByRole("button", { name: "Sports" }).click();
+  const sports = await cards.count();
+  expect(sports).toBeGreaterThan(0);
+  expect(sports).toBeLessThan(all);
+  await page.getByRole("button", { name: "All" }).click();
+  await expect(cards).toHaveCount(all);
+});

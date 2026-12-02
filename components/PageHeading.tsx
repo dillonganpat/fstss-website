@@ -1,17 +1,9 @@
-export default function PageHeading({
-  eyebrow = "UWI St. Augustine",
-  title,
-  intro,
-}: {
-  eyebrow?: string;
-  title: string;
-  intro?: string;
-}) {
+export default function PageHeading({ title, intro }: { title: string; intro?: string }) {
   return (
-    <div className="mb-10 mt-12">
-      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">{eyebrow}</p>
-      <h1 className="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{title}</h1>
-      {intro ? <p className="mt-4 max-w-2xl text-lg text-dim">{intro}</p> : null}
+    <div className="mb-12 mt-14">
+      <h1 className="max-w-3xl text-5xl font-extrabold sm:text-6xl">{title}</h1>
+      <span aria-hidden="true" className="mt-5 block h-1.5 w-20 rounded-full bg-gold" />
+      {intro ? <p className="mt-6 max-w-2xl text-xl text-dim">{intro}</p> : null}
     </div>
   );
 }

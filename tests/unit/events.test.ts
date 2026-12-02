@@ -10,6 +10,7 @@ const make = (title: string, date: string, endDate?: string): FstEvent => ({
   time: "5:00 PM",
   location: "FST Grounds",
   description: "Test event",
+  category: "Social",
 });
 
 describe("isValidDate", () => {
@@ -113,5 +114,18 @@ describe("calendar and structured data", () => {
     expect(ld.startDate).toBe("2026-09-03");
     expect(ld.endDate).toBe("2026-09-04");
     expect(ld.name).toBe("Lime");
+  });
+});
+
+describe("event content", () => {
+  it("every event has a valid date, a known category and, if set, a poster file that exists", async () => {
+    const { existsSync } = await import("node:fs");
+    const { categories } = await import("@/lib/categories");
+    for (const e of events) {
+      expect(isValidDate(e.date), `${e.title} date`).toBe(true);
+      if (e.endDate) expect(isValidDate(e.endDate), `${e.title} endDate`).toBe(true);
+      expect(categories, `${e.title} category`).toContain(e.category);
+      if (e.poster) expect(existsSync(`public${e.poster}`), `${e.title} poster file`).toBe(true);
+    }
   });
 });

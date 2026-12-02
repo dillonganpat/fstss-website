@@ -16,14 +16,14 @@ export default function MapPage() {
           href="/assets/map-hires.jpg"
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-xl bg-brand-dark px-5 py-3 text-sm font-semibold text-white hover:bg-brand"
+          className="rounded-lg bg-ink px-6 py-3 font-semibold text-white hover:bg-ink/85"
         >
           Open full-size map<span className="sr-only"> (opens in a new tab)</span>
         </a>
         <a
           href="/assets/sta_map.pdf"
           download
-          className="rounded-xl border border-line-strong px-5 py-3 text-sm font-semibold hover:bg-surface-2"
+          className="rounded-lg border border-ink px-6 py-3 font-semibold hover:bg-ink hover:text-white"
         >
           Download PDF
         </a>
@@ -34,7 +34,7 @@ export default function MapPage() {
         width={2600}
         height={1560}
         loading="lazy"
-        className="w-full rounded-2xl border border-line"
+        className="w-full rounded-xl border border-line"
       />
     </>
   );

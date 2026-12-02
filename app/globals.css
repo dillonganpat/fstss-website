@@ -1,36 +1,60 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/figtree";
 
+/* Colours come from the society logo: a gold ring around six coloured "bubbles". */
 @theme {
-  --color-bg: #0b0c0e;
-  --color-surface: #17181c;
-  --color-surface-2: #1f2126;
-  --color-text: #f5f5f7;
-  --color-dim: #b4b4bb;
-  --color-mute: #8a8a93;
-  --color-line: #26272c;
-  --color-line-strong: #34353b;
-  --color-brand: #3b82f6;
-  --color-brand-dark: #2563eb;
-  --font-display: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #f6f7f9;
+  --color-card: #ffffff;
+  --color-ink: #0e1a2b;
+  --color-dim: #46526a;
+  --color-mute: #5d6a82;
+  --color-line: #dce1ea;
+  --color-line-strong: #c3cbd9;
+  --color-gold: #f2a900;
+  --color-gold-dark: #8a5d00;
+
+  --color-social: #7b2d9b;
+  --color-social-tint: #f1e4f7;
+  --color-social-dark: #5b1f73;
+  --color-sports: #e8710a;
+  --color-sports-tint: #fdebd3;
+  --color-sports-dark: #8a4300;
+  --color-community: #1f7a44;
+  --color-community-tint: #ddf3e6;
+  --color-community-dark: #14602f;
+  --color-trip: #0e7c86;
+  --color-trip-tint: #d6f1f2;
+  --color-trip-dark: #0f5f63;
+
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
-  background: var(--color-bg);
-  color: var(--color-text);
+  background: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
 :focus-visible {
-  outline: 2px solid var(--color-brand);
+  outline: 3px solid var(--color-ink);
   outline-offset: 3px;
   border-radius: 6px;
 }
